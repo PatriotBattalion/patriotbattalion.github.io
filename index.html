@@ -386,7 +386,7 @@ img{max-width:100%;}
   </div></div>
 
 <div class="section-title"><h2>Upcoming Events</h2><div class="rule"></div></div>
-<div class="events-list"><div class="event-row"><div class="event-date"><b>14</b><span>OCT</span></div><div><h4>Picture Day</h4><p>No regular Uniform Wear Wednesday this week</p></div></div><div class="event-row"><div class="event-date"><b>18</b><span>OCT</span></div><div><h4>Regional Drill Meet</h4><p>Host: Patriot High School Gymnasium</p></div></div><div class="event-row"><div class="event-date"><b>22</b><span>OCT</span></div><div><h4>Raider Match &mdash; Turner</h4><p>All day &mdash; cadets depart ~8:00 AM</p></div></div><div class="event-row"><div class="event-date"><b>29</b><span>OCT</span></div><div><h4>Raider Match &mdash; Crisp</h4><p>All day &mdash; cadets depart ~8:00 AM</p></div></div><div class="event-row"><div class="event-date"><b>11</b><span>NOV</span></div><div><h4>Veterans Day Parade</h4><p>Time TBD</p></div></div><div class="event-row"><div class="event-date"><b>12</b><span>NOV</span></div><div><h4>Dining In</h4><p>Cadets only &mdash; 4:30 PM</p></div></div><div class="event-row"><div class="event-date"><b>14</b><span>NOV</span></div><div><h4>Raider State Match</h4><p>Details TBD</p></div></div><div class="event-row"><div class="event-date"><b>23</b><span>NOV</span></div><div><h4>Fall Break</h4><p>No school/practice through the 27th</p></div></div></div>
+<div class="events-list" data-empty="No upcoming events right now. Check the Yearly Calendar."><div class="event-row" data-end="2026-12-05"><div class="event-date"><b>5</b><span>DEC</span></div><div><h4>Christmas Parade</h4><p>7:00 PM</p></div></div><div class="event-row" data-end="2027-01-04"><div class="event-date"><b>18</b><span>DEC</span></div><div><h4>Christmas Break</h4><p>No school Dec 18 &ndash; Jan 4</p></div></div></div>
 <p class="note" style="margin-top:16px;">See the <a href="Calendar.html" style="color:var(--blue);font-weight:600;">Yearly Calendar</a> for the full schedule.</p>
 
 <div class="section-title"><h2>Explore the Battalion</h2><div class="rule"></div></div>
@@ -428,5 +428,11 @@ img{max-width:100%;}
 </footer>
 
 </div>
+<script>
+(function(){var t=new Date();t.setHours(0,0,0,0);
+document.querySelectorAll('[data-end]').forEach(function(el){var d=new Date(el.getAttribute('data-end')+'T00:00:00');if(d<t){el.remove();}});
+document.querySelectorAll('.events-list[data-empty]').forEach(function(l){if(!l.querySelector('.event-row')){var p=document.createElement('p');p.className='note';p.textContent=l.getAttribute('data-empty');l.appendChild(p);}});
+})();
+</script>
 </body>
 </html>
